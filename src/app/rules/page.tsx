@@ -64,7 +64,7 @@ export default function RulesPage() {
               <span>3. Participation Categories & Benefits</span>
             </h2>
             <p>
-              Membership is open to individuals from all walks of life, regardless of nationality, gender, or background. Categories range from free well-wisher support to annual and life contributions. Each participant receives regular spiritual guidance, event invitations, and digital satsang access.
+              Membership is open to individuals from all walks of life, regardless of nationality, gender, or background. Categories include annual and lifetime participation contributions. Each participant receives regular spiritual guidance, event invitations, and digital satsang access.
             </p>
 
             <h2 className="text-base sm:text-lg font-serif font-bold text-slate-900 flex items-center gap-2">

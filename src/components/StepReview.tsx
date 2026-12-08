@@ -11,7 +11,6 @@ interface StepReviewProps {
 
 export const StepReview: React.FC<StepReviewProps> = ({ formData, updateFormData, onEditStep }) => {
   const category = getCategoryById(formData.participation_category || 'general');
-  const isFree = category?.id === 'well_wisher' || category?.feeINR === 0;
 
   const selectedInterests = Array.isArray(formData.service_interests) ? formData.service_interests : [];
   const selectedInterestLabels = SERVICE_INTEREST_OPTIONS.filter((opt) =>
@@ -30,7 +29,7 @@ export const StepReview: React.FC<StepReviewProps> = ({ formData, updateFormData
             Review Your Details • समीक्षा एवं पुष्टि
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
-            कृपया अपनी जानकारी की समीक्षा करें (Please verify before {isFree ? 'confirming registration' : 'proceeding to payment'}):
+            कृपया अपनी जानकारी की समीक्षा करें (Please verify before proceeding to payment):
           </p>
         </div>
       </div>
@@ -51,10 +50,10 @@ export const StepReview: React.FC<StepReviewProps> = ({ formData, updateFormData
           </div>
           <div className="text-right">
             <div className="text-base sm:text-lg font-extrabold text-[#081d36]">
-              {isFree ? 'निःशुल्क (Free)' : `₹${category?.feeINR.toLocaleString('en-IN')}`}
+              {`₹${(category?.feeINR ?? 500).toLocaleString('en-IN')}`}
             </div>
             <div className="text-[10px] text-stone-500">
-              {category?.feeBasis === 'Free' ? 'Free' : category?.feeBasis === 'One-time' ? 'एकमुश्त' : 'वार्षिक'}
+              {category?.feeBasis === 'One-time' ? 'एकमुश्त' : 'वार्षिक'}
             </div>
             <button
               type="button"

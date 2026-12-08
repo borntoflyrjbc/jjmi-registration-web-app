@@ -12,7 +12,7 @@ A production-ready, mobile-first, high-trust digital participant application and
 
 2. **6-Step Streamlined Registration Wizard**:
    - **Step 1: Personal Information**: Full name, international dialing code, calling mobile, synced WhatsApp number, email, optional DOB.
-   - **Step 2: Participation Categories**: 8 official tiers from Well-Wisher (Free) to Life Participant and Institutional Partner.
+   - **Step 2: Participation Categories**: 7 official paid tiers from Youth/Women Chetna (₹250) to Life Participant and Institutional Partner.
    - **Step 3: Location**: Worldwide country selector, state, city, postal code, street address.
    - **Step 4: Areas of Service Interest**: Multi-select across 10 spiritual & social streams (Annadan, Youth Awakening, Man Samvad, Kirtan, etc.).
    - **Step 5: Background & Availability**: Profession/qualification, weekly seva availability, and purpose for joining.
@@ -24,7 +24,6 @@ A production-ready, mobile-first, high-trust digital participant application and
    - **Dynamic Crisp QR Code**: High-resolution server-generated QR with quiet zone.
    - **Download QR Feature**: 1-Click high-resolution PNG download (`JJMI-Payment-[APP#].png`) for scanning from secondary devices.
    - **Original Tiwari Ji Physical QR Card**: Toggleable in UI for maximum devotee trust.
-   - **Free Well-Wisher Bypass**: Immediately confirms free registrations without payment gating.
    - **Post-Payment UTR Submission**: Applicants can enter their 12-digit UPI UTR to trigger verification.
 
 4. **Master SQLite Database & Auto-Migrations**:
@@ -33,7 +32,7 @@ A production-ready, mobile-first, high-trust digital participant application and
 
 5. **Authorized Admin Portal (`/admin`)**:
    - Protected sign-in at `/admin/login`.
-   - Real-time metrics: Total Applicants, Paid/Confirmed, Free Well-Wishers, Under Review, Pending Payments, and Total Funds Collected (INR).
+   - Real-time metrics: Total Applicants, Paid/Confirmed, Under Review, Pending Payments, and Total Funds Collected (INR).
    - Instant Search & Filter by category, payment status, name, phone, email, or UTR.
    - Detailed applicant review modal with status updater and private admin notes.
    - **1-Click CSV Export**: Comprehensive export with anti-formula injection safeguards (`=`, `+`, `-`, `@` sanitization).

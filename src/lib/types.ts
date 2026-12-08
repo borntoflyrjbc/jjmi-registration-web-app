@@ -1,5 +1,4 @@
 export type ParticipationCategoryId =
-  | 'well_wisher'
   | 'general'
   | 'sevak'
   | 'youth'
@@ -13,7 +12,7 @@ export interface ParticipationCategory {
   name: string;
   hindiName: string;
   feeINR: number;
-  feeBasis: 'Free' | 'Annual' | 'One-time';
+  feeBasis: 'Annual' | 'One-time';
   description: string;
   tag?: string;
   popular?: boolean;

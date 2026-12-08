@@ -8,10 +8,8 @@ import { StepPersonal } from '@/components/StepPersonal';
 import { StepCategory } from '@/components/StepCategory';
 import { StepReview } from '@/components/StepReview';
 import { PaymentPanel } from '@/components/PaymentPanel';
-import { getCategoryById } from '@/lib/categories';
 import confetti from 'canvas-confetti';
-import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, AlertCircle, RefreshCw } from 'lucide-react';
-import Link from 'next/link';
+import { ArrowLeft, ArrowRight, AlertCircle, RefreshCw } from 'lucide-react';
 
 export default function RegistrationPage() {
   const [step, setStep] = useState(1);
@@ -101,7 +99,7 @@ export default function RegistrationPage() {
         // ignore
       }
 
-      // Move to Step 4 (Payment or Free Success)
+      // Move to Step 4 (Payment)
       setStep(4);
       window.scrollTo({ top: 200, behavior: 'smooth' });
     } catch (err: any) {
@@ -110,9 +108,6 @@ export default function RegistrationPage() {
       setIsSubmitting(false);
     }
   };
-
-  const category = getCategoryById(formData.participation_category);
-  const isFree = category?.id === 'well_wisher' || category?.feeINR === 0;
 
   return (
     <div className="min-h-screen bg-[#faf6ee] flex flex-col font-sans">
@@ -280,7 +275,7 @@ export default function RegistrationPage() {
                       </>
                     ) : (
                       <>
-                        <span>{isFree ? 'Complete Free Registration' : 'Proceed to Payment (भुगतान करें)'}</span>
+                        <span>Proceed to Payment (भुगतान करें)</span>
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
@@ -290,95 +285,20 @@ export default function RegistrationPage() {
             </div>
           </div>
         ) : (
-          /* Step 4: Completed Registration / Payment Screen */
+          /* Step 4: Payment Screen */
           <div className="bg-white rounded-3xl border border-stone-200 shadow-sm p-5 sm:p-8">
-            {isFree ? (
-              /* Free Well-Wisher Success State */
-              <div className="text-center py-6 space-y-4 max-w-xl mx-auto">
-                <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
-                  <CheckCircle2 className="w-10 h-10 stroke-[2.5]" />
-                </div>
-
-                <div className="space-y-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                    Registration Confirmed (निःशुल्क पंजीकरण)
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 pt-2">
-                    जय जगन्नाथ! Welcome to the Mission
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600">
-                    Dear <strong className="text-slate-800">{createdRegistration?.full_name}</strong>, your well-wisher registration has been successfully recorded.
-                  </p>
-                </div>
-
-                {/* Application Certificate Card */}
-                <div className="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5 text-left space-y-3">
-                  <div className="flex justify-between items-center border-b border-stone-200 pb-2">
-                    <span className="text-xs text-stone-500 font-medium">Application Number:</span>
-                    <span className="font-mono font-bold text-amber-800 text-sm sm:text-base bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                      {createdRegistration?.application_number}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-stone-500">Category:</span>
-                    <span className="font-bold text-slate-800 text-xs sm:text-sm">{createdRegistration?.category_name}</span>
-                  </div>
-
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-stone-500">Registered Email:</span>
-                    <span className="text-slate-700 text-xs">{createdRegistration?.email}</span>
-                  </div>
-
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-stone-500">Mobile Number:</span>
-                    <span className="text-slate-700 text-xs font-mono">
-                      +91 {createdRegistration?.phone_number}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-stone-500">Status:</span>
-                    <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
-                      Confirmed (Active)
-                    </span>
-                  </div>
-                </div>
-
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCreatedRegistration(null);
-                      setStep(1);
-                    }}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-stone-100 hover:bg-stone-200 text-slate-800 rounded-xl text-xs sm:text-sm font-semibold transition border border-stone-300 cursor-pointer"
-                  >
-                    ← Register Another Person
-                  </button>
-                  <Link
-                    href={`/success?appNumber=${createdRegistration?.application_number}`}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-amber-700 hover:bg-amber-800 text-white rounded-xl text-xs sm:text-sm font-semibold transition text-center"
-                  >
-                    View Official Confirmation Card
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              /* Paid Category: UPI QR & Verification Panel with Back to Edit support */
-              createdRegistration && (
-                <PaymentPanel
-                  registration={createdRegistration}
-                  onPaymentVerified={() => {
-                    // Refresh or celebratory update
-                  }}
-                  onBackToEdit={() => {
-                    setCreatedRegistration(null);
-                    setStep(1);
-                    window.scrollTo({ top: 380, behavior: 'smooth' });
-                  }}
-                />
-              )
+            {createdRegistration && (
+              <PaymentPanel
+                registration={createdRegistration}
+                onPaymentVerified={() => {
+                  // Refresh or celebratory update
+                }}
+                onBackToEdit={() => {
+                  setCreatedRegistration(null);
+                  setStep(1);
+                  window.scrollTo({ top: 380, behavior: 'smooth' });
+                }}
+              />
             )}
           </div>
         )}

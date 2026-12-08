@@ -44,7 +44,7 @@ export const StepCategory: React.FC<StepCategoryProps> = ({ formData, updateForm
               सहभागिता श्रेणी एवं सहयोग राशि
             </h2>
             <p className="text-[11px] sm:text-xs text-stone-500">
-              अपनी श्रेणी चुनें (8 विकल्प उपलब्ध):
+              अपनी श्रेणी चुनें (7 विकल्प उपलब्ध):
             </p>
           </div>
         </div>
@@ -53,7 +53,7 @@ export const StepCategory: React.FC<StepCategoryProps> = ({ formData, updateForm
         </span>
       </div>
 
-      {/* Grid of All 8 Categories: 2 Columns on Mobile, 4 Columns on Desktop */}
+      {/* Grid of All 7 Categories: 2 Columns on Mobile, 4 Columns on Desktop */}
       <div className="space-y-2">
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
           {PARTICIPATION_CATEGORIES.map((cat) => {
@@ -87,16 +87,12 @@ export const StepCategory: React.FC<StepCategoryProps> = ({ formData, updateForm
                     <span className="text-lg sm:text-xl leading-none">{cat.emoji}</span>
                     <span
                       className={`text-xs sm:text-sm font-bold font-serif px-1.5 py-0.5 rounded ${
-                        cat.feeINR === 0
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : isSelected
+                        isSelected
                           ? 'bg-amber-700 text-white'
                           : 'bg-stone-100 text-slate-800'
                       }`}
                     >
-                      {cat.feeINR === 0
-                        ? 'निःशुल्क'
-                        : `₹${cat.feeINR >= 1000 ? cat.feeINR.toLocaleString('en-IN') : cat.feeINR}`}
+                      {`₹${cat.feeINR >= 1000 ? cat.feeINR.toLocaleString('en-IN') : cat.feeINR}`}
                     </span>
                   </div>
 
@@ -117,11 +113,7 @@ export const StepCategory: React.FC<StepCategoryProps> = ({ formData, updateForm
                 {/* Bottom Selection Radio */}
                 <div className="mt-2 pt-1.5 border-t border-stone-200/50 flex items-center justify-between text-[10px]">
                   <span className="text-stone-400 text-[9px]">
-                    {cat.feeBasis === 'Free'
-                      ? 'Free'
-                      : cat.feeBasis === 'One-time'
-                      ? 'एकमुश्त'
-                      : '/ वार्षिक'}
+                    {cat.feeBasis === 'One-time' ? 'एकमुश्त' : '/ वार्षिक'}
                   </span>
                   <div
                     className={`w-4 h-4 rounded-full flex items-center justify-center transition ${

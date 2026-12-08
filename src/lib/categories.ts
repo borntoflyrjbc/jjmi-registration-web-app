@@ -7,17 +7,6 @@ export interface EnrichedCategory extends ParticipationCategory {
 
 export const PARTICIPATION_CATEGORIES: EnrichedCategory[] = [
   {
-    id: 'well_wisher',
-    name: 'Jagannath Well-Wisher',
-    hindiName: 'जगन्नाथ शुभचिंतक',
-    emoji: '🪷',
-    feeINR: 0,
-    feeBasis: 'Free',
-    description: 'मिशन के शुभचिंतक। नियमित आध्यात्मिक सत्संग व दर्शन लिंक प्राप्त करें।',
-    shortDesc: 'आध्यात्मिक सत्संग व दर्शन अपडेट्स',
-    tag: 'निःशुल्क',
-  },
-  {
     id: 'general',
     name: 'General Participant',
     hindiName: 'सामान्य सहभागी',

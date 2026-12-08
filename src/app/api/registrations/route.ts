@@ -64,12 +64,11 @@ export async function POST(req: NextRequest) {
       : 'general';
 
     const categoryConfig = getCategoryById(chosenCat)!;
-    const isFree = categoryConfig.id === 'well_wisher' || categoryConfig.feeINR === 0;
     const feeAmountMinor = categoryConfig.feeINR * 100; // in paise
     const feeBasis = categoryConfig.feeBasis;
 
-    const registrationStatus = isFree ? 'registered_free' : 'pending_payment';
-    const paymentStatus = isFree ? 'not_required' : 'pending';
+    const registrationStatus = 'pending_payment';
+    const paymentStatus = 'pending';
 
     const now = new Date().toISOString();
 
@@ -122,7 +121,7 @@ export async function POST(req: NextRequest) {
           feeBasis: categoryConfig.feeBasis,
           fee_amount_minor: feeAmountMinor,
           fee_basis: feeBasis,
-          isFree,
+          isFree: false,
           registration_status: record.registration_status,
           payment_status: record.payment_status,
         },
